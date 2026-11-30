@@ -17,7 +17,7 @@ export type NavLinkVariant = 'filled' | 'light' | 'subtle'
 
 export interface NavLinkProps
 	extends BoxProps, Omit<NuxtLinkProps, 'href' | 'custom'>,
-	Pick<ButtonProps, 'activeColor' | 'activeVariant' | 'icon' | 'iconSize'> {
+	Pick<ButtonProps, 'active' | 'activeColor' | 'activeVariant' | 'icon' | 'iconSize'> {
 	/** Icon displayed before the label */
 	trailingIcon?: string
 
@@ -26,9 +26,6 @@ export interface NavLinkProps
 
 	/** Link description displayed below the label */
 	description?: string
-
-	/** Active state, overrides route matching */
-	active?: boolean | null
 
 	/** Color from theme @default 'primary' */
 	color?: NuanceColor
@@ -90,7 +87,7 @@ defineOptions({ inheritAttrs: false })
 const {
 	label,
 	description,
-	active = null,
+	active = undefined,
 	activeColor = 'primary',
 	activeVariant,
 	color = 'gray',
@@ -137,7 +134,7 @@ function toggleChildren(event: MouseEvent | KeyboardEvent) {
 		justify='start'
 		:variant
 		active-mode='current'
-		:active='active ?? undefined'
+		:active
 		:active-variant
 		:active-color
 		:radius
@@ -158,7 +155,10 @@ function toggleChildren(event: MouseEvent | KeyboardEvent) {
 			label: [$style.body, classes?.body],
 			section: [$style.section, classes?.section],
 		}'
-		:mod='[{ "expanded": !!slots.children && opened, "no-wrap": noWrap }, mod]'
+		:mod='[{
+			"expanded": !!slots.children && opened,
+			"no-wrap": noWrap,
+		}, mod]'
 		:aria-expanded='slots.children ? opened : undefined'
 		:on-click='clickHandlers'
 		@keydown.space='props.to && toggleChildren($event)'
@@ -196,10 +196,12 @@ function toggleChildren(event: MouseEvent | KeyboardEvent) {
 
 <style module>
 .root {
+	padding-inline: var(--spacing-xs);
+
 	&[data-block] {
 		height: auto;
 		min-height: var(--button-height);
-		padding-block: 4px;
+		padding-block: var(--spacing-2xs);
 
 		line-height: 1.1;
 		text-align: start;
@@ -240,7 +242,17 @@ function toggleChildren(event: MouseEvent | KeyboardEvent) {
 }
 
 .section {
+	width: auto;
+
 	transition: transform 150ms ease;
+
+	&[data-position='left'] {
+		margin-inline-end: var(--spacing-xs);
+	}
+
+	&[data-position='right'] {
+		margin-inline-start: var(--spacing-xs);
+	}
 
 	&.rotated {
 		transform: rotate(90deg);

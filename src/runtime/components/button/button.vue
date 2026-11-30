@@ -182,7 +182,7 @@ const { variantResolver, activeVariants } = useConfig()
 
 /** `isActive` comes from `NuxtLink` and only counts in `current` mode */
 function isActiveState(isActive = false) {
-	return activeMode === 'current' ? (active || isActive) : !!active
+	return activeMode === 'current' ? (active ?? isActive) : !!active
 }
 
 function resolvedVariant(isActive = false): ButtonVariant {
