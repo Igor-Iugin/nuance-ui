@@ -1,6 +1,23 @@
 # Changelog
 
 
+## v0.7.6
+
+[compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.5...v0.7.6)
+
+### 🩹 Fixes
+
+- **segmented-control:** Change light color for better contrast ([f3c6500](https://github.com/Igor-Iugin/nuance-ui/commit/f3c6500))
+- **style:** Fix hover color ([6533c7d](https://github.com/Igor-Iugin/nuance-ui/commit/6533c7d))
+
+### 💅 Refactors
+
+- **nav-link:** Replaced inner code with Button ([fad8241](https://github.com/Igor-Iugin/nuance-ui/commit/fad8241))
+
+### ❤️ Contributors
+
+- Igor-Iugin <igoriugin@yandex.ru>
+
 ## v0.7.5
 
 [compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.4...v0.7.5)
