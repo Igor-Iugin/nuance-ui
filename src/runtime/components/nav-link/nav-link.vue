@@ -1,5 +1,11 @@
 <script lang='ts'>
-import type { AnyString, Classes, NuanceColor, NuanceRadius, NuanceSpacing } from '@nui/types'
+import type {
+	AnyString,
+	Classes,
+	NuanceColor,
+	NuanceRadius,
+	NuanceSpacing,
+} from '@nui/types'
 import type { NuxtLinkProps } from 'nuxt/app'
 
 import type { BoxProps } from '../box/box.vue'
@@ -9,12 +15,9 @@ export type NavLinkClasses = 'root' | 'section' | 'body' | 'label' | 'descriptio
 
 export type NavLinkVariant = 'filled' | 'light' | 'subtle'
 
-interface NavLinkVars {
-	root: '--nl-bg' | '--nl-hover' | '--nl-color' | '--nl-radius'
-	children: '--nl-offset'
-}
-
-export interface NavLinkProps extends BoxProps, Omit<NuxtLinkProps, 'href' | 'custom'> {
+export interface NavLinkProps
+	extends BoxProps, Omit<NuxtLinkProps, 'href' | 'custom'>,
+	Pick<ButtonProps, 'activeColor' | 'activeVariant'> {
 	/** Icon displayed before the label */
 	icon?: string
 
@@ -33,7 +36,7 @@ export interface NavLinkProps extends BoxProps, Omit<NuxtLinkProps, 'href' | 'cu
 	/** Color from theme @default 'primary' */
 	color?: NuanceColor
 
-	/** Visual variant applied when active @default 'light' */
+	/** Visual variant applied when active @default 'filled' */
 	variant?: NavLinkVariant
 
 	/** Border radius */
@@ -75,14 +78,14 @@ export interface NavLinkSlots {
 </script>
 
 <script setup lang='ts'>
-import { useConfig, useVarsResolver } from '@nui/composables'
-import { getRadius, getSpacing } from '@nui/utils'
-import { computed, useSlots } from 'vue'
+import { computed } from 'vue'
 
-import Box from '../box/box.vue'
-import UnstyledButton from '../button/unstyled-button.vue'
+import type { ButtonProps } from '../button/button.vue'
+
+import { useConfig } from '../../composables'
+import { getSpacing } from '../../utils'
+import Button from '../button/button.vue'
 import Collapse from '../collapse.vue'
-import { pickLinkProps } from '../link/lib'
 
 
 defineOptions({ inheritAttrs: false })
@@ -91,8 +94,10 @@ const {
 	label,
 	description,
 	active = null,
-	color,
-	variant = 'filled',
+	activeColor = 'primary',
+	activeVariant,
+	color = 'gray',
+	variant = 'default',
 	radius,
 	noWrap,
 	disabled,
@@ -107,232 +112,115 @@ const {
 	...props
 } = defineProps<NavLinkProps>()
 
-defineSlots<NavLinkSlots>()
+const slots = defineSlots<NavLinkSlots>()
 
 const opened = defineModel<boolean>('opened', { default: false })
 
-const slots = useSlots()
-const { icons, variantResolver } = useConfig()
+const { icons } = useConfig()
 
-const withChildren = computed(() => !!slots.children)
-const { link, rest } = pickLinkProps(props)
-
-const style = useVarsResolver<NavLinkVars>(theme => {
-	const { background, hover, text } = variantResolver({
-		theme,
-		variant,
-		color,
-	})
-
-	return {
-		root: {
-			'--nl-bg': background,
-			'--nl-hover': hover,
-			'--nl-color': text,
-			'--nl-radius': getRadius(radius),
-		},
-		children: {
-			'--nl-offset': getSpacing(childrenOffset),
-		},
-	}
+const clickHandlers = computed(() => {
+	const handlers = Array.isArray(onClick) ? onClick : onClick ? [onClick] : []
+	return [...handlers, toggleChildren]
 })
 
-function handleClick(event: MouseEvent, navigate?: (event: MouseEvent) => void) {
-	if (disabled) {
-		event.preventDefault()
-		event.stopPropagation()
-		return
-	}
-
-	const handlers = Array.isArray(onClick) ? onClick : onClick ? [onClick] : []
-	for (const handler of handlers)
-		handler(event)
-
-	// Links with nested items act as a disclosure trigger, not as navigation
-	if (withChildren.value) {
+function toggleChildren(event: MouseEvent | KeyboardEvent) {
+	if (slots.children && !disabled) {
 		event.preventDefault()
 		opened.value = !opened.value
-		return
 	}
-
-	if (navigate && !event.defaultPrevented)
-		navigate(event)
-}
-
-function handleKeydown(event: KeyboardEvent) {
-	if (!withChildren.value || disabled)
-		return
-
-	event.preventDefault()
-	opened.value = !opened.value
 }
 </script>
 
 <template>
-	<NuxtLink
-		v-slot='{ href, navigate, isActive, ...linkProps }'
-		v-bind='link'
-		custom
+	<Button
+		v-bind='{ ...props, ...$attrs }'
+		:is='props.to ? "a" : "button"'
+		block
+		justify='start'
+		:variant
+		active-mode='current'
+		:active='active ?? undefined'
+		:active-variant
+		:active-color
+		:radius
+		:disabled
+		:icon
+		left-section-p-e='auto'
+		right-section-p-e='none'
+		:color
+		:trailing-icon='trailingIcon ?? (slots.children ? icons.chevronRight : undefined)'
+		:right-section-props='{
+			class: {
+				[$style.rotated]: slots.children && opened && !disableRightSectionRotation,
+			},
+		}'
+		:classes='{
+			root: [$style.root, classes?.root],
+			label: [$style.body, classes?.body],
+			section: [$style.section, classes?.section],
+		}'
+		:mod='[{ "expanded": !!slots.children && opened, "no-wrap": noWrap }, mod]'
+		:aria-expanded='slots.children ? opened : undefined'
+		:on-click='clickHandlers'
+		@keydown.space='props.to && toggleChildren($event)'
 	>
-		<UnstyledButton
-			v-bind='{ ...rest, ...$attrs }'
-			is='a'
-			:href
-			:rel='"rel" in linkProps ? linkProps.rel : undefined'
-			:target='"target" in linkProps ? linkProps.target : undefined'
-			:style='style.root'
-			:class='[$style.root, classes?.root]'
-			:mod='[{
-				disabled,
-				"active": active ?? isActive,
-				"expanded": withChildren && opened,
-				"no-wrap": noWrap,
-			}, mod]'
-			:aria-current='(active ?? isActive)
-				? "page"
-				: undefined'
-			:aria-expanded='withChildren ? opened : undefined'
-			:aria-disabled='disabled ? "true" : undefined'
-			@click='handleClick($event, navigate)'
-			@keydown.space='handleKeydown'
+		<template v-if='slots.leftSection' #leftSection>
+			<slot name='leftSection' />
+		</template>
+
+		<span :class='[$style.label, classes?.label]'>
+			<slot>{{ label }}</slot>
+		</span>
+		<span
+			v-if='slots.description || description'
+			:class='[$style.description, classes?.description]'
 		>
-			<Box
-				is='span'
-				v-if='!!$slots.leftSection || !!icon'
-				:class='[$style.section, classes?.section]'
-				:mod='{ position: "left" }'
-			>
-				<slot name='leftSection'>
-					<Icon v-if='icon' :name='icon' />
-				</slot>
-			</Box>
+			<slot name='description'>{{ description }}</slot>
+		</span>
 
-			<Box
-				:class='[$style.body, classes?.body]'
-				:mod='{ "no-wrap": noWrap }'
-			>
-				<Box is='span' :class='[$style.label, classes?.label]'>
-					<slot>
-						{{ label }}
-					</slot>
-				</Box>
-
-				<Box
-					is='span'
-					v-if='$slots.description || description'
-					:class='[$style.description, classes?.description]'
-				>
-					<slot name='description'>
-						{{ description }}
-					</slot>
-				</Box>
-			</Box>
-
-			<Box
-				is='span'
-				v-if='!!$slots.rightSection || !!trailingIcon || withChildren'
-				:class='[$style.section, classes?.section]'
-				:mod='{
-					position: "right",
-					rotate: withChildren && opened && !disableRightSectionRotation,
-				}'
-			>
-				<slot name='rightSection' :opened='opened'>
-					<Icon :name='trailingIcon ?? icons.chevronRight' />
-				</slot>
-			</Box>
-		</UnstyledButton>
-	</NuxtLink>
+		<template v-if='slots.rightSection' #rightSection>
+			<slot name='rightSection' :opened />
+		</template>
+	</Button>
 
 	<Collapse
-		v-if='withChildren'
+		v-if='slots.children'
 		v-model:open='opened'
 		:keep-mounted
 		:class='classes?.collapse'
-		:classes='{ content: $style.children }'
-		:style='style.children'
+		:classes='{ content: [$style.children, classes?.children] }'
+		:style='{ "--nl-offset": getSpacing(childrenOffset) }'
 	>
 		<slot name='children' :opened='opened' />
 	</Collapse>
 </template>
 
 <style module>
-.root {
-	user-select: none;
+.root[data-block] {
+	height: auto;
+	min-height: var(--button-height);
+	padding-block: 8px;
 
-	display: flex;
-	align-items: center;
-
-	width: 100%;
-
-	padding: 8px var(--spacing-sm);
-	border-radius: var(--nl-radius, 0);
-
-	&:where(:hover) {
-		@mixin where-light {
-			background-color: var(--color-gray-0);
-		}
-
-		@mixin where-dark {
-			background-color: var(--color-dark-6);
-		}
-	}
-
-	&:where([data-disabled]) {
-		pointer-events: none;
-
-		opacity: 0.4;
-	}
-
-	&:where([data-active]) {
-		color: var(--nl-color);
-
-		background-color: var(--nl-bg);
-
-		&:where(:hover) {
-			background-color: var(--nl-hover);
-		}
-
-		.description {
-			--description-opacity: 0.9;
-			--description-color: var(--nl-color);
-		}
-	}
+	line-height: inherit;
+	text-align: start;
 }
 
-.section {
-	display: flex;
-	align-items: center;
-	justify-content: center;
+.root .body {
+	display: block;
 
-	transition: transform 150ms ease;
-
-	&>svg {
-		display: block;
-	}
-
-	&:where([data-position='left']) {
-		margin-inline-end: var(--spacing-sm);
-	}
-
-	&:where([data-position='right']) {
-		margin-inline-start: var(--spacing-sm);
-	}
-
-	&:where([data-rotate]) {
-		transform: rotate(90deg);
-	}
+	white-space: normal;
 }
 
-.body {
+.root[data-no-wrap] .body {
+	white-space: nowrap;
+}
+
+.label,
+.description {
 	overflow: hidden;
-	flex: 1;
+	display: block;
 
 	text-overflow: ellipsis;
-
-	&:where([data-no-wrap]) {
-		white-space: nowrap;
-	}
 }
 
 .label {
@@ -340,17 +228,22 @@ function handleKeydown(event: KeyboardEvent) {
 }
 
 .description {
-	overflow: hidden;
-	display: block;
-
 	font-size: var(--font-size-2sm);
-	color: var(--description-color, var(--color-dimmed));
-	text-overflow: ellipsis;
+	font-weight: 500;
+	color: var(--color-dimmed);
 
-	opacity: var(--description-opacity, 1);
+	.root[data-active] & {
+		color: inherit;
 
-	:where([data-no-wrap]) & {
-		white-space: nowrap;
+		opacity: .8;
+	}
+}
+
+.section {
+	transition: transform 150ms ease;
+
+	&.rotated {
+		transform: rotate(90deg);
 	}
 }
 

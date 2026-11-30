@@ -133,7 +133,15 @@ export interface ButtonSlots {
 
 <script lang='ts' setup>
 import { useConfig, useTheme, useVarsResolver } from '@nui/composables'
-import { BUTTON_SIZE_TOKENS, getBaseSize, getFontSize, getRadius, getSize, getSpacing } from '@nui/utils'
+import {
+	BUTTON_SIZE_TOKENS,
+	getBaseSize,
+	getFontSize,
+	getRadius,
+	getSize,
+	getSpacing,
+} from '@nui/utils'
+import { computed } from 'vue'
 
 import type { ButtonBaseProps } from './button-base.vue'
 
@@ -159,7 +167,7 @@ const {
 	block,
 	classes,
 	rightSectionProps,
-	active,
+	active = undefined,
 	activeMode = 'pressed',
 	activeVariant,
 	activeColor = 'primary',
@@ -183,7 +191,7 @@ function resolvedVariant(isActive = false): ButtonVariant {
 		: variant
 }
 
-const { link, rest } = pickLinkProps(props)
+const linkProps = computed(() => pickLinkProps(props))
 
 const theme = useTheme()
 
@@ -221,10 +229,13 @@ const sectionStyle = useVarsResolver<Omit<ButtonVars, 'root'>>(() => ({
 </script>
 
 <template>
-	<LinkProvider v-slot='{ href, navigate, rel, target, isActive }' :link>
+	<LinkProvider
+		v-slot='{ href, navigate, rel, target, isActive }'
+		:link='linkProps.link'
+	>
 		<ButtonBase
 			:is
-			v-bind='rest'
+			v-bind='linkProps.rest'
 			:href
 			:navigate
 			:rel
@@ -242,7 +253,7 @@ const sectionStyle = useVarsResolver<Omit<ButtonVars, 'root'>>(() => ({
 			}, mod]'
 			:style='rootStyle(isActive)'
 			:class='[css.root, classes?.root]'
-			:aria-pressed='activeMode === "pressed" ? active : undefined'
+			:aria-pressed='activeMode === "pressed" ? !!active : undefined'
 			:aria-current='activeMode === "current" && isActiveState(isActive) ? "page" : undefined'
 			:on-click='onClick'
 		>
