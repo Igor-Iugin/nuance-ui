@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v0.7.7
+
+[compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.6...v0.7.7)
+
+### 🩹 Fixes
+
+- **nav-link:** Static icon size ([6ba7348](https://github.com/Igor-Iugin/nuance-ui/commit/6ba7348))
+
+### ❤️ Contributors
+
+- Igor-Iugin <igoriugin@yandex.ru>
+
 ## v0.7.6
 
 [compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.5...v0.7.6)
