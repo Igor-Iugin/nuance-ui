@@ -17,10 +17,7 @@ export type NavLinkVariant = 'filled' | 'light' | 'subtle'
 
 export interface NavLinkProps
 	extends BoxProps, Omit<NuxtLinkProps, 'href' | 'custom'>,
-	Pick<ButtonProps, 'activeColor' | 'activeVariant'> {
-	/** Icon displayed before the label */
-	icon?: string
-
+	Pick<ButtonProps, 'activeColor' | 'activeVariant' | 'icon' | 'iconSize'> {
 	/** Icon displayed before the label */
 	trailingIcon?: string
 
@@ -108,6 +105,7 @@ const {
 	mod,
 	onClick,
 	icon,
+	iconSize = '1.3em',
 	trailingIcon,
 	...props
 } = defineProps<NavLinkProps>()
@@ -145,6 +143,7 @@ function toggleChildren(event: MouseEvent | KeyboardEvent) {
 		:radius
 		:disabled
 		:icon
+		:icon-size
 		left-section-p-e='auto'
 		right-section-p-e='none'
 		:color
@@ -196,28 +195,29 @@ function toggleChildren(event: MouseEvent | KeyboardEvent) {
 </template>
 
 <style module>
-.root[data-block] {
-	height: auto;
-	min-height: var(--button-height);
-	padding-block: 8px;
+.root {
+	&[data-block] {
+		height: auto;
+		min-height: var(--button-height);
+		padding-block: 4px;
 
-	line-height: inherit;
-	text-align: start;
-}
+		line-height: 1.1;
+		text-align: start;
+	}
 
-.root .body {
-	display: block;
+	.body {
+		display: block;
 
-	white-space: normal;
-}
+		white-space: normal;
+	}
 
-.root[data-no-wrap] .body {
-	white-space: nowrap;
+	&[data-no-wrap] .body {
+		white-space: nowrap;
+	}
 }
 
 .label,
 .description {
-	overflow: hidden;
 	display: block;
 
 	text-overflow: ellipsis;
@@ -245,9 +245,5 @@ function toggleChildren(event: MouseEvent | KeyboardEvent) {
 	&.rotated {
 		transform: rotate(90deg);
 	}
-}
-
-.children {
-	padding-inline-start: var(--nl-offset, var(--spacing-lg));
 }
 </style>

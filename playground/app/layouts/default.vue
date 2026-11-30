@@ -18,7 +18,7 @@ useHead({
 	>
 		<NAppShellNavbar :class='$style.navbar'>
 			<NScrollArea auto-size>
-				<NNavLink to='/button' description='test'>
+				<NNavLink to='/button' description='test' icon='lucide:house' trailing-icon='lucide:accessibility'>
 					Button
 				</NNavLink>
 				<NNavLink to='/menu'>
