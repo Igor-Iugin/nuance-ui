@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v0.7.8
+
+[compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.7...v0.7.8)
+
+### 🩹 Fixes
+
+- **nav-link:** Fix active state ([e4a7be3](https://github.com/Igor-Iugin/nuance-ui/commit/e4a7be3))
+
+### ❤️ Contributors
+
+- Igor-Iugin <igoriugin@yandex.ru>
+
 ## v0.7.7
 
 [compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.6...v0.7.7)
