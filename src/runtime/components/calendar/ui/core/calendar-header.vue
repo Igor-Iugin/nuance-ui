@@ -123,7 +123,7 @@ export interface CalendarHeaderEmits {
 	&:hover {
 		&:where(:not([data-static], :disabled)) {
 			@mixin light {
-				background-color: var(--color-gray-0);
+				background-color: var(--color-gray-2);
 			}
 
 			@mixin dark {

@@ -55,7 +55,7 @@ const style = computed(() => ({
 	&:hover {
 		&:where(:not([data-static], &:disabled, [data-selected], [data-in-range])) {
 			@mixin light {
-				background-color: var(--color-gray-0);
+				background-color: var(--color-gray-2);
 			}
 
 			@mixin dark {

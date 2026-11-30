@@ -217,7 +217,7 @@ function handleBlur() {
 
 	@mixin hover {
 		@mixin where-light {
-			background-color: var(--color-gray-0);
+			background-color: var(--color-gray-2);
 		}
 
 		@mixin where-dark {

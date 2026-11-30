@@ -265,7 +265,7 @@ const style = useVarsResolver<ChipVars>(theme => {
 
 		@mixin hover {
 			@mixin where-light {
-				background-color: var(--color-gray-0);
+				background-color: var(--color-gray-2);
 			}
 
 			@mixin where-dark {

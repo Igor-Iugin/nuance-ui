@@ -2,7 +2,7 @@
 import type { NuanceColor, NuanceSpacing } from '@nui/types'
 import type { MaybeRef } from 'vue'
 
-import { useConfig, useTheme } from '@nui/composables'
+import { useConfig } from '@nui/composables'
 import { getSpacing } from '@nui/utils'
 import { computed, unref } from 'vue'
 
@@ -34,7 +34,7 @@ export interface BreadcrumbsProps extends BoxProps {
 	/** Separator icon between items. Defaults to the configured `chevronRight` icon. */
 	separator?: string
 
-	/** Spacing token */
+	/** Spacing token  @default `'2xs'` */
 	spacing?: NuanceSpacing
 
 	/**
@@ -79,9 +79,6 @@ const style = computed(() => ({
 	'--bc-spacing': getSpacing(spacing),
 }))
 
-const theme = useTheme()
-const inactive = computed(() => theme.value === 'dark' ? 'gray' : 'dark')
-
 const breadcrumbs = computed(() => unref(items) ?? [])
 </script>
 
@@ -106,18 +103,28 @@ const breadcrumbs = computed(() => unref(items) ?? [])
 						:size
 						:variant
 						:class='$style.item'
-						:mod='{ active: item.active ?? (ix === breadcrumbs!.length - 1) }'
-						:color='item.active ?? (ix === breadcrumbs!.length - 1) ? color : inactive'
+						:icon='item?.icon'
+						:active='item.active ?? (ix === breadcrumbs!.length - 1)'
+						:mod='{
+							active: item.active ?? (ix === breadcrumbs!.length - 1),
+						}'
+						:color='
+							item.active ?? (ix === breadcrumbs!.length - 1)
+								? color
+								: "gray"'
+						icon-size='1.2em'
 						@click.stop.prevent='$emit("click", item)'
 					>
-						<template v-if='item?.icon' #leftSection>
-							<Icon :name='item.icon' :class='$style.icon' />
-						</template>
 						{{ item.label }}
 					</Button>
 				</slot>
 			</li>
-			<li v-if='ix < breadcrumbs.length - 1' role='presentation' aria-hidden='true' :class='$style.separator'>
+			<li
+				v-if='ix < breadcrumbs.length - 1'
+				role='presentation'
+				aria-hidden='true'
+				:class='$style.separator'
+			>
 				<slot name='separator'>
 					<Icon :name='separator' />
 				</slot>
@@ -128,7 +135,7 @@ const breadcrumbs = computed(() => unref(items) ?? [])
 
 <style module>
 .root {
-	--bc-spacing: var(--spacing-xs);
+	--bc-spacing: var(--spacing-2xs);
 
 	display: flex;
 	flex-wrap: wrap;
@@ -152,11 +159,6 @@ const breadcrumbs = computed(() => unref(items) ?? [])
 
 	font-weight: 600;
 	text-transform: capitalize;
-}
-
-.icon {
-	width: 1.2em;
-	height: 1.2em;
 }
 
 .separator {

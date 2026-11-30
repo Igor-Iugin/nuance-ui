@@ -145,7 +145,7 @@ function handleSelect(event: PointerEvent) {
 
 .row:where([data-selectable]):hover {
 	@mixin light {
-		background-color: var(--color-gray-0);
+		background-color: var(--color-gray-2);
 	}
 
 	@mixin dark {
