@@ -235,7 +235,7 @@ const style = useVarsResolver<SegmentedControlVars>(theme => ({
 	}
 
 	@mixin where-light {
-		background-color: var(--color-gray-1);
+		background-color: var(--color-gray-2);
 	}
 
 	@mixin where-dark {
