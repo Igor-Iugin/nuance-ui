@@ -208,7 +208,7 @@ function toggleChildren(event: MouseEvent | KeyboardEvent) {
 	}
 
 	.body {
-		display: block;
+		display: grid;
 
 		white-space: normal;
 	}
