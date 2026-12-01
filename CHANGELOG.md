@@ -1,6 +1,19 @@
 # Changelog
 
 
+## v0.7.9
+
+[compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.8...v0.7.9)
+
+### 🩹 Fixes
+
+- **button:** Fix block styles ([1806f1a](https://github.com/Igor-Iugin/nuance-ui/commit/1806f1a))
+- **nav-link:** Center content ([f1287b8](https://github.com/Igor-Iugin/nuance-ui/commit/f1287b8))
+
+### ❤️ Contributors
+
+- Igor-Iugin <igoriugin@yandex.ru>
+
 ## v0.7.8
 
 [compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.7...v0.7.8)
