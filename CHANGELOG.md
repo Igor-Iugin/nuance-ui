@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v0.7.10
+
+[compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.9...v0.7.10)
+
+### 🩹 Fixes
+
+- **light-theme:** Replace gray.1 with gray.2 ([08619d1](https://github.com/Igor-Iugin/nuance-ui/commit/08619d1))
+
+### ❤️ Contributors
+
+- Igor-Iugin <igoriugin@yandex.ru>
+
 ## v0.7.9
 
 [compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.8...v0.7.9)
