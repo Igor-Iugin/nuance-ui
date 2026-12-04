@@ -177,7 +177,7 @@ const style = computed(() => ({
 	}
 
 	@mixin where-light {
-		--input-disabled-bg: var(--color-gray-1);
+		--input-disabled-bg: var(--color-gray-2);
 		--input-disabled-color: var(--color-gray-6);
 
 		&[data-variant='default']:not(&[data-error]) {
@@ -188,13 +188,13 @@ const style = computed(() => ({
 
 		&[data-variant='filled']:not(&[data-error]) {
 			--input-bd: transparent;
-			--input-bg: var(--color-gray-1);
+			--input-bg: var(--color-gray-2);
 			--input-bd-focus: var(--color-primary-filled);
 		}
 
 		&[data-variant='soft']:not(&[data-error]) {
 			--input-bd: transparent;
-			--input-bg: var(--color-gray-1);
+			--input-bg: var(--color-gray-2);
 			--input-bg-hover: var(--color-gray-2);
 			--input-bd-focus: var(--color-gray-2);
 		}
@@ -202,7 +202,7 @@ const style = computed(() => ({
 		&[data-variant='ghost']:not(&[data-error]) {
 			--input-bd: transparent;
 			--input-bg: transparent;
-			--input-bg-hover: var(--color-gray-1);
+			--input-bg-hover: var(--color-gray-2);
 			--input-bd-focus: transparent;
 		}
 
