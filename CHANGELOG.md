@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v0.7.11
+
+[compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.10...v0.7.11)
+
+### 🩹 Fixes
+
+- **style:** Replace `gray-1` -> `gray-2` ([4f6bcc9](https://github.com/Igor-Iugin/nuance-ui/commit/4f6bcc9))
+
+### ❤️ Contributors
+
+- Igor-Iugin <igoriugin@yandex.ru>
+
 ## v0.7.10
 
 [compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.9...v0.7.10)
