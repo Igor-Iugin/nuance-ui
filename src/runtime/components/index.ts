@@ -31,9 +31,11 @@ export * from './input'
 export type * from './kbd.vue'
 export * from './link'
 export * from './loader'
+export type * from './loading-overlay.vue'
 export * from './modal'
 export * from './nav-link'
 export type * from './notification.vue'
+export type * from './overlay.vue'
 
 export type * from './paper.vue'
 

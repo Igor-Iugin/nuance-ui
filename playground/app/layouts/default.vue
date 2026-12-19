@@ -54,6 +54,9 @@ useHead({
 				<NNavLink to='/progress'>
 					Progress
 				</NNavLink>
+				<NNavLink to='/loading-overlay'>
+					LoadingOverlay
+				</NNavLink>
 				<NNavLink to='/checkbox'>
 					Checkbox
 				</NNavLink>
