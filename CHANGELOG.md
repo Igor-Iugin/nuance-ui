@@ -1,6 +1,23 @@
 # Changelog
 
 
+## v0.7.12
+
+[compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.11...v0.7.12)
+
+### 🚀 Enhancements
+
+- **components:** ✨  FileSize component ([b0417fc](https://github.com/Igor-Iugin/nuance-ui/commit/b0417fc))
+- **components:** ✨  LoadingOverlay ([f234f4d](https://github.com/Igor-Iugin/nuance-ui/commit/f234f4d))
+
+### 🏡 Chore
+
+- **license:** Anthropic ban ([c68d12a](https://github.com/Igor-Iugin/nuance-ui/commit/c68d12a))
+
+### ❤️ Contributors
+
+- Igor-Iugin <igoriugin@yandex.ru>
+
 ## v0.7.11
 
 [compare changes](https://github.com/Igor-Iugin/nuance-ui/compare/v0.7.10...v0.7.11)
