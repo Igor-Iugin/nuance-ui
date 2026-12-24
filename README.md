@@ -72,4 +72,4 @@ If you have questions or issues:
 
 ## License
 
-Licensed under the [MIT license](https://github.com/Igor-Iugin/nuance-ui/blob/main/LICENSE.md).
+Licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE.md).
